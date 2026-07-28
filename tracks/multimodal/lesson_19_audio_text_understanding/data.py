@@ -151,7 +151,7 @@ def _render_shape(
     return image.clamp(0.0, 1.0)
 
 
-class ToyCLIPDataset(Dataset):
+class SyntheticCLIPDataset(Dataset):
     def __init__(self, cfg: DataConfig, *, vocab: Vocab) -> None:
         self.cfg = cfg
         self.vocab = vocab
@@ -182,7 +182,7 @@ class ToyCLIPDataset(Dataset):
 
 def get_dataloaders(cfg: DataConfig) -> tuple[DataLoader, DataLoader, Vocab]:
     vocab = _build_vocab()
-    dataset = ToyCLIPDataset(cfg, vocab=vocab)
+    dataset = SyntheticCLIPDataset(cfg, vocab=vocab)
     train_idx, val_idx = train_val_split_indices(
         n=len(dataset), val_fraction=float(cfg.val_fraction), seed=int(cfg.seed)
     )
@@ -218,4 +218,4 @@ def get_dataloaders(cfg: DataConfig) -> tuple[DataLoader, DataLoader, Vocab]:
     return train_loader, val_loader, vocab
 
 
-__all__ = ["DataConfig", "ToyCLIPDataset", "Vocab", "get_dataloaders"]
+__all__ = ["DataConfig", "SyntheticCLIPDataset", "Vocab", "get_dataloaders"]

@@ -1,4 +1,4 @@
-# Lesson 01: CLIP-Style Toy Retrieval
+# Lesson 01: CLIP-Style Compact Retrieval
 
 This lesson teaches the smallest runnable image-text alignment loop:
 
@@ -11,12 +11,12 @@ This lesson teaches the smallest runnable image-text alignment loop:
 ## Run
 
 ```bash
-python -m tracks.multimodal.lesson_01_clip_toy_retrieval.train --epochs 1 --max-train-batches 2 --max-eval-batches 1 --device cpu
+python -m tracks.multimodal.lesson_01_clip_compact_retrieval.train --epochs 1 --max-train-batches 2 --max-eval-batches 1 --device cpu
 ```
 
 ## Outputs
 
-`outputs/multimodal/lesson_01_clip_toy_retrieval/<run_name>/`
+`outputs/multimodal/lesson_01_clip_compact_retrieval/<run_name>/`
 
 - `config.json`
 - `vocab.json`

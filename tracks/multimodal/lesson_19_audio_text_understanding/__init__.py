@@ -1,10 +1,10 @@
 from .data import DataConfig, Vocab, get_dataloaders
-from .model import ModelConfig, ToyCLIPModel, clip_contrastive_loss, retrieval_accuracy
+from .model import ModelConfig, CompactCLIPModel, clip_contrastive_loss, retrieval_accuracy
 
 __all__ = [
     "DataConfig",
     "ModelConfig",
-    "ToyCLIPModel",
+    "CompactCLIPModel",
     "Vocab",
     "clip_contrastive_loss",
     "get_dataloaders",

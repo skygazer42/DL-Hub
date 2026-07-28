@@ -15,7 +15,7 @@ from dlhub.paths import build_run_paths
 from dlhub.seed import set_seed
 
 from .data import DataConfig, Vocab, get_dataloaders
-from .model import ModelConfig, ToyCLIPModel, clip_contrastive_loss, retrieval_accuracy
+from .model import ModelConfig, CompactCLIPModel, clip_contrastive_loss, retrieval_accuracy
 
 
 @dataclass(frozen=True)
@@ -36,7 +36,7 @@ class TrainConfig:
 
 def parse_args() -> tuple[TrainConfig, DataConfig]:
     parser = argparse.ArgumentParser(
-        description="Lesson 01 (Multimodal): CLIP-style toy retrieval with synthetic pairs."
+        description="Lesson 01 (Multimodal): CLIP-style compact retrieval with synthetic pairs."
     )
 
     parser.add_argument("--num-samples", type=int, default=512)
@@ -101,7 +101,7 @@ def _move_batch(batch: dict[str, object], device: torch.device) -> dict[str, obj
 
 def _run_epoch(
     *,
-    model: ToyCLIPModel,
+    model: CompactCLIPModel,
     loader,
     device: torch.device,
     optimizer: torch.optim.Optimizer | None,
@@ -161,7 +161,7 @@ def _run_epoch(
 @torch.no_grad()
 def _write_samples(
     *,
-    model: ToyCLIPModel,
+    model: CompactCLIPModel,
     loader,
     device: torch.device,
     vocab: Vocab,
@@ -192,10 +192,10 @@ def run_training(train_cfg: TrainConfig, data_cfg: DataConfig) -> int:
 
     paths = build_run_paths(
         track="multimodal",
-        lesson="lesson_01_clip_toy_retrieval",
+        lesson="lesson_01_clip_compact_retrieval",
         run_name=train_cfg.run_name,
     )
-    logger = get_logger("multimodal.clip_toy", log_file=paths.logs_dir / "train.log")
+    logger = get_logger("multimodal.clip_compact", log_file=paths.logs_dir / "train.log")
     paths.run_dir.mkdir(parents=True, exist_ok=True)
     paths.checkpoints_dir.mkdir(parents=True, exist_ok=True)
 
@@ -203,7 +203,7 @@ def run_training(train_cfg: TrainConfig, data_cfg: DataConfig) -> int:
     logger.info("Outputs: %s", paths.run_dir)
 
     train_loader, val_loader, vocab = get_dataloaders(data_cfg)
-    model = ToyCLIPModel(
+    model = CompactCLIPModel(
         ModelConfig(
             vocab_size=vocab.size,
             pad_id=vocab.pad_id,
@@ -290,7 +290,7 @@ def run_training(train_cfg: TrainConfig, data_cfg: DataConfig) -> int:
         epoch=int(train_cfg.epochs),
         extra={
             "track": "multimodal",
-            "lesson": "lesson_01_clip_toy_retrieval",
+            "lesson": "lesson_01_clip_compact_retrieval",
             "vocab_size": vocab.size,
         },
     )
@@ -302,7 +302,7 @@ def main() -> int:
     if __package__ is None:
         raise RuntimeError(
             "Please run this lesson from the repo root as a module:\n"
-            "  python -m tracks.multimodal.lesson_01_clip_toy_retrieval.train"
+            "  python -m tracks.multimodal.lesson_01_clip_compact_retrieval.train"
         )
 
     train_cfg, data_cfg = parse_args()

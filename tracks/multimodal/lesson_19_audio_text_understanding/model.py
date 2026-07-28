@@ -64,7 +64,7 @@ class ModelConfig:
     init_temperature: float = 0.07
 
 
-class ToyCLIPModel(nn.Module):
+class CompactCLIPModel(nn.Module):
     def __init__(self, cfg: ModelConfig) -> None:
         super().__init__()
         self.cfg = cfg
@@ -130,7 +130,7 @@ __all__ = [
     "ModelConfig",
     "ProjectionHead",
     "TextEncoder",
-    "ToyCLIPModel",
+    "CompactCLIPModel",
     "VisionEncoder",
     "clip_contrastive_loss",
     "retrieval_accuracy",
